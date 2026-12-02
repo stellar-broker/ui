@@ -1,38 +1,15 @@
-import React, {useCallback} from 'react'
-import {navigation} from '../utils/navigation'
+import React from 'react'
 import {setPageMetadata} from '../utils/meta-tags-generator'
 import SignInForm from '../components/sign-in-form'
-import Logo from '../layout/logo'
-import Footer from '../layout/footer'
-import PageLayout from '../layout/page-layout'
+import AuthScreenLayout from '../layout/auth-screen-layout'
 
-export default function SignInPage({onLogin}) {
-    const login = useCallback((authenticated) => {
-        if (authenticated) {
-            onLogin ? onLogin() : navigation.navigate('/')
-        }
-    }, [onLogin])
-
+export default function SignInPage() {
     setPageMetadata({
         title: 'Sign in',
         description: 'Account authorization form.'
     })
 
-    return <PageLayout compact>
-        <div className="row row-no-padding dual-screen bg-color-white">
-            <div className="column column-40">
-                <div className="middle-layout">
-                    <div className="space">
-                        <Logo/>
-                    </div>
-                    <SignInForm login={login}/>
-                    <div className="space mobile-only"/>
-                    <Footer/>
-                </div>
-            </div>
-            <div className="column column-60 bg-color-primary flex-middle desktop-only overflow-hidden">
-                <img src="/img/dashboard.png" className="promo" style={{maxHeight: '80vh'}} alt=""/>
-            </div>
-        </div>
-    </PageLayout>
+    return <AuthScreenLayout>
+        <SignInForm/>
+    </AuthScreenLayout>
 }

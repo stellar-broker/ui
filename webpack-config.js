@@ -12,7 +12,9 @@ module.exports = initWebpackConfig({
     staticFilesPath: ['./src/static/'],
     define: {
         appVersion: pkgInfo.version,
-        managementApiOrigin: process.env.API_ORIGIN || 'https://management.stellar.broker'
+        managementApiOrigin: process.env.API_ORIGIN || 'https://management.stellar.broker',
+        //Cloudflare test key by default, it pairs with the test secret only
+        turnstileKey: process.env.TURNSTILE_KEY || '1x00000000000000000000BB'
     },
     devServer: {
         host: '0.0.0.0',

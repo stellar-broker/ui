@@ -3,8 +3,8 @@ import {setPageMetadata} from '../../utils/meta-tags-generator'
 import {usePartnerSettings} from '../../utils/hooks/partner-settings'
 import {Loader} from '../../components/ui/loader'
 import EmailEditForm from '../../partner/settings/email-edit-form'
-import PasswordEditForm from '../../partner/settings/password-edit-form'
 import AccountDeleteView from '../../partner/settings/account-delete-view'
+import SignOutEverywhereView from '../../partner/settings/sign-out-everywhere-view'
 
 export default function PartnerDashboardPage() {
     setPageMetadata({
@@ -20,7 +20,6 @@ export default function PartnerDashboardPage() {
         <div className="row">
             <div className="column column-66">
                 <EmailEditForm/>
-                <PasswordEditForm/>
             </div>
         </div>
         <div className="row">
@@ -32,6 +31,8 @@ export default function PartnerDashboardPage() {
         <div className="row">
             <div className="column column-66">
                 <div className="hr space"/>
+                <SignOutEverywhereView/>
+                <div className="micro-space"/>
                 <AccountDeleteView/>
             </div>
         </div>

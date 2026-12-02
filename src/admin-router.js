@@ -6,7 +6,6 @@ import AdminLayout from './layout/admin-layout'
 import AdminDashboardPage from './pages/admin/admin-dashboard-page'
 import AdminPartnersPage from './pages/admin/admin-partners-page'
 import AdminPartnerEditPage from './pages/admin/admin-partner-edit-page'
-import AdminSetPasswordView from './admin/partners/admin-set-password-view'
 import AdminLogsPage from './pages/admin/admin-logs-page'
 import AdminPayoutsPage from './pages/admin/admin-payouts-page'
 import AdminTransactionsPage from './pages/admin/admin-transactions-page'
@@ -20,7 +19,6 @@ export default function AdminRouter({match}) {
         <AdminLayout role="admin">
             <Switch>
                 <Route path={`${path}/partner/add`} component={AdminPartnerEditPage}/>
-                <Route path={`${path}/partner/:id/password`} component={AdminSetPasswordView}/>
                 <Route path={`${path}/partner/:id`} component={AdminPartnerEditPage}/>
                 <Route path={`${path}/partner`} component={AdminPartnersPage}/>
                 <Route path={`${path}/transactions`} component={AdminTransactionsPage}/>
