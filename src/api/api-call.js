@@ -1,4 +1,4 @@
-import {getJwt} from './auth'
+import {getJwt, logout} from './auth'
 
 /**
  *
@@ -22,6 +22,11 @@ export async function performApiCall(endpointWithQuery, {method = 'GET', auth = 
             method,
             body: params ? JSON.stringify(params) : undefined
         })
+        if (resp.status === 401 && auth && getJwt()) {
+            //the session has expired or the account has signed out everywhere
+            logout()
+            window.location.reload()
+        }
         if (!resp.ok) {
             let errorExt
             try {

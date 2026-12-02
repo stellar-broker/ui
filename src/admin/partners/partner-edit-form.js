@@ -1,6 +1,5 @@
 import {useCallback, useRef} from 'react'
 import {navigation} from '../../utils/navigation'
-import {generatePassword} from '../../utils/password-generator'
 import {useAutoFocusRef} from '../../utils/hooks/auto-focus-ref'
 import {usePartnerSettings} from '../../utils/hooks/partner-settings'
 import {performApiCall} from '../../api/api-call'
@@ -64,15 +63,11 @@ export default function PartnerEditForm({id}) {
             </PartnerFeeParam>
         </div>
         <div className="row row-right space">
-            {id && <div className="column column-50">
-                <Button stackable secondary href={`/admin/partner/${id}/password`}>Change password</Button>
-            </div>}
             <div className="column column-50 text-right">
                 <Button stackable onClick={onSave}>Save</Button>
                 <Button stackable outline href="/admin/partner">Cancel</Button>
             </div>
         </div>
-        {/*<PartnerPasswordRecoveryView id={id}/>*/}
     </div>
 }
 
@@ -127,11 +122,7 @@ function PartnerImage({settings, onChange}) {
 }
 
 async function addPartner(email) {
-    const params = {
-        email,
-        password: generatePassword()
-    }
-    await performApiCall('partner', {method: 'POST', params})
+    await performApiCall('partner', {method: 'POST', params: {email}})
         .then(result => {
             if (result.error)
                 return notify({type: 'error', message: 'Failed to add partner. ' + result.error})

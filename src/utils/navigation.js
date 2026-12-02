@@ -60,10 +60,14 @@ class NavigationWrapper {
         }
     }
 
-    navigate(url) {
+    /**
+     * @param {string} url
+     * @param {boolean} [replace] - Replace the current history entry instead of adding a new one
+     */
+    navigate(url, replace = false) {
         //if (history.location.pathname + history.location.search === url.replace(/#.*$/, '')) return
         setQueryParams(parseQuery(url.split('?')[1] || ''), true)
-        history.push(url)
+        history[replace ? 'replace' : 'push'](url)
         notifyChanged(this)
     }
 
